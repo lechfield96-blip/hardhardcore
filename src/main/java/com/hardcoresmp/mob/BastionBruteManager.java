@@ -36,7 +36,7 @@ public class BastionBruteManager {
             BlockPos pos = player.blockPosition();
 
             StructureStart start = nether.structureManager().getStructureWithPieceAt(pos, h -> h.is(BuiltinStructures.BASTION_REMNANT));
-            if (start == null || start == StructureStart.INVALID_START) continue;
+            if (start == null || start.getPieces().isEmpty()) continue;
 
             var box = start.getBoundingBox();
             AABB bastionArea = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX() + 1, box.maxY() + 1, box.maxZ() + 1);
