@@ -3,7 +3,9 @@ package com.hardcoresmp.mob;
 import com.hardcoresmp.life.LifeManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -151,7 +153,8 @@ public class CombatScalingHandler {
             return baseAmount;
         }
 
-        if (livingAttacker instanceof Slime slime && slime.isTiny()) {
+        if (0.5f >= baseAmount && (livingAttacker.getType() == BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("slime"))
+                || livingAttacker.getType() == BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("magma_cube")))) {
             return baseAmount;
         }
 
@@ -164,7 +167,7 @@ public class CombatScalingHandler {
             }
         } else if (livingAttacker instanceof Phantom && 0.15 > rng.nextDouble()) {
             victim.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
-        } else if (livingAttacker instanceof EnderMan && 0.15 > rng.nextDouble()) {
+        } else if (livingAttacker.getType() == BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("enderman")) && 0.15 > rng.nextDouble()) {
             double rx = victim.getX() + (rng.nextDouble() - 0.5) * 10.0;
             double rz = victim.getZ() + (rng.nextDouble() - 0.5) * 10.0;
             victim.randomTeleport(rx, victim.getY(), rz, false, state -> false);
@@ -232,3 +235,4 @@ public class CombatScalingHandler {
         }
     }
 }
+
