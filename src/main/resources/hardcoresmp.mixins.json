@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "C": "minecraft:creaking_heart"
+  },
+  "result": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "{\"text\":\"Extra Life\",\"color\":\"gold\",\"bold\":true,\"italic\":false}",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_data": {
+        "hardcoresmp_life": true
+      }
+    }
+  }
+}
