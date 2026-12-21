@@ -22,10 +22,8 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.breeze.*;
-import net.minecraft.world.entity.monster.ender.*;
 import net.minecraft.world.entity.monster.illager.*;
 import net.minecraft.world.entity.monster.skeleton.*;
-import net.minecraft.world.entity.monster.slime.*;
 import net.minecraft.world.entity.monster.spider.*;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.monster.zombie.*;
@@ -169,7 +167,7 @@ public class CombatScalingHandler {
         } else if (livingAttacker instanceof EnderMan && 0.15 > rng.nextDouble()) {
             double rx = victim.getX() + (rng.nextDouble() - 0.5) * 10.0;
             double rz = victim.getZ() + (rng.nextDouble() - 0.5) * 10.0;
-            victim.randomTeleport(rx, victim.getY(), rz, false);
+            victim.randomTeleport(rx, victim.getY(), rz, false, state -> false);
         }
 
         return baseAmount + bonus;
