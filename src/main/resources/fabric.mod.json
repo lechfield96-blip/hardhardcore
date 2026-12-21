@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "hardcoresmp",
+  "version": "${version}",
+  "name": "Hardcore SMP Overhaul",
+  "description": "Armor-scaled combat, minibosses, craftable lives, Tier 4 Beacon revivals, Zombie Sieges, Warden Waves, and the 100-Wither Gauntlet.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.hardcoresmp.HardcoreSmpMod"
+    ]
+  },
+  "mixins": [
+    "hardcoresmp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
