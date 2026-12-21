@@ -107,9 +107,10 @@ public class LifeManager {
     }
 
     public static void updateEnderCache(ServerPlayer player) {
-        int enderCount = countLifeItemsInContainer(player.getEnderChest().getItems());
+        int enderCount = countLifeItemsInContainer(player.getEnderChestInventory().getItems());
         CACHED_ENDER_LIVES.put(player.getUUID(), enderCount);
     }
+
 
     public static int countLifeItemsInContainer(Iterable<ItemStack> items) {
         int total = 0;
