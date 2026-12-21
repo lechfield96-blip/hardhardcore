@@ -174,3 +174,63 @@ public class CombatScalingHandler {
 
         return baseAmount + bonus;
     }
+    public static void tickBlazeAura(MinecraftServer server, long tick) {
+        if (tick % 20 != 0) return;
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+
+        for (ServerLevel level : server.getAllLevels()) {
+            for (ServerPlayer player : level.players()) {
+                if (player.isSpectator() || player.isCreative()) continue;
+                for (Blaze blaze : level.getEntitiesOfClass(Blaze.class, player.getBoundingBox().inflate(32.0))) {
+                    if (blaze.getTarget() == player && 0.05 > rng.nextDouble()) {
+                        player.igniteForSeconds(10.0f);
+                        level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 12, 0.3, 0.5, 0.3, 0.05);
+                        level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 0.8f, 1.2f);
+                    }
+                }
+            }
+        }
+    }
+
+    public static void onMobDeath(LivingEntity entity, ServerLevel level) {
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+
+        if (entity instanceof Phantom && 0.0005 > rng.nextDouble()) {
+            level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.ELYTRA)));
+        }
+
+        if (entity.entityTags().contains("hardcoresmp_bastion_brute") && 0.25 > rng.nextDouble()) {
+            level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.ANCIENT_DEBRIS)));
+        }
+
+        if (entity.entityTags().contains("hardcoresmp_boss_golem") || entity.entityTags().contains("hardcoresmp_miniboss_golem")) {
+            return;
+        }
+
+        if (entity.entityTags().contains("hardcoresmp_gauntlet_wither")) {
+            return;
+        }
+
+        if (entity instanceof Ravager) {
+            level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), LifeManager.createLifeItem(1)));
+            level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.SADDLE)));
+            if (0.05 > rng.nextDouble()) {
+                ItemStack bonus = rng.nextBoolean() ? new ItemStack(Items.ENCHANTED_GOLDEN_APPLE) : new ItemStack(Items.TOTEM_OF_UNDYING);
+                level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), bonus));
+            }
+            return;
+        }
+
+        if (isBoss(entity)) {
+            if (entity instanceof WitherBoss) {
+                level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.NETHER_STAR, 4)));
+            } else if (entity instanceof Warden) {
+                level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.SCULK_CATALYST, 4)));
+            } else if (entity instanceof ElderGuardian) {
+                level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.WET_SPONGE, 4)));
+            } else if (entity instanceof EnderDragon) {
+                level.addFreshEntity(new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), new ItemStack(Items.DRAGON_BREATH, 16)));
+            }
+        }
+    }
+}
