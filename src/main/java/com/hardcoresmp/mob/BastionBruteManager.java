@@ -2,7 +2,6 @@ package com.hardcoresmp.mob;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -36,12 +35,8 @@ public class BastionBruteManager {
             if (player.isSpectator()) continue;
             BlockPos pos = player.blockPosition();
 
-            var structureRegistry = nether.registryAccess().lookupOrThrow(Registries.STRUCTURE);
-            var bastionHolder = structureRegistry.get(BuiltinStructures.BASTION_REMNANT);
-            if (bastionHolder.isEmpty()) continue;
-
-            StructureStart start = nether.structureManager().getStructureWithPieceAt(pos, bastionHolder.get());
-            if (start == null || !start.isValid()) continue;
+            StructureStart start = nether.structureManager().getStructureWithPieceAt(pos, h -> h.is(BuiltinStructures.BASTION_REMNANT));
+            if (start == null || start == StructureStart.INVALID_START) continue;
 
             var box = start.getBoundingBox();
             AABB bastionArea = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX() + 1, box.maxY() + 1, box.maxZ() + 1);
